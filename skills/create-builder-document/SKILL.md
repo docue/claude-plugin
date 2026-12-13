@@ -10,8 +10,8 @@ are server tool names; call the matching tools exposed by Claude. Discover
 only the tools needed for the current step when tool search is available.
 
 If Docue is disconnected, direct the user to this plugin's Connectors tab in
-Claude chat or Cowork, or to Claude Code's MCP server settings, to sign in. Never ask for
-passwords or OAuth tokens in the conversation.
+Claude chat or Cowork, or to the MCP server list in Claude Code, to sign in.
+Never ask for passwords or OAuth tokens in the conversation.
 
 ## Resolve the workspace and draft
 

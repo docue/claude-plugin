@@ -18,8 +18,8 @@ matching tools exposed by Claude. Follow current schemas and server guidance.
 2. If the user supplied a Docue document link, take `document_id` from the
    path segment that follows the `documents` and `d` segments; ignore query
    parameters and fragments. The leading `2` segment is not a workspace ID. A
-   Builder link has `contract_id` in the segment after `builder`, which
-   must be resolved with `docue_list_documents` filtered by `contract_id`.
+   Builder link has `contract_id` in the segment after `builder`; resolve it
+   with `docue_list_documents` filtered by `contract_id`.
    Do not treat signing or guest link tokens as document IDs.
 3. Otherwise call `docue_search_documents` with a focused query derived from
    the user's title, counterparty, or topic. Use `docue_list_documents` when
@@ -61,8 +61,9 @@ attribute each difference to its source.
 
 This skill uses document lookup and reading. Do not modify, finalize, delete,
 email, or send signing invitations as part of finding or summarizing documents.
-Use app links in answers; do not expose temporary download URLs, signing links,
+Use app links in answers; do not expose temporary file links, signing links,
 or PINs. If Docue is disconnected, direct the user to this plugin's Connectors
-tab in Claude chat or Cowork, or to Claude Code's MCP server settings, to sign in. Never ask
-for passwords or OAuth tokens in the conversation. Report permission failures
-as returned; reconnecting does not grant additional workspace permissions.
+tab in Claude chat or Cowork, or to the MCP server list in Claude Code, to sign
+in. Never ask for passwords or OAuth tokens in the conversation. Report
+permission failures as returned; reconnecting does not grant additional
+workspace permissions.

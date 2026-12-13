@@ -12,7 +12,7 @@
   "license": "MIT",
   "keywords": ["docue", "documents", "contracts", "drafting", "signing"],
   "icon": "./assets/icon.png",
-  "documentationUrl": "https://github.com/docue/claude-plugin#readme",
+  "documentationUrl": "https://github.com/docue/claude-plugin",
   "supportUrl": "https://docue.com/en/contact",
   "privacyPolicyUrl": "https://docue.com/en/privacy",
   "termsOfServiceUrl": "https://docue.com/en/terms"
