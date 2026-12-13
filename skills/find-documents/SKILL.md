@@ -15,10 +15,11 @@ matching tools exposed by Claude. Follow current schemas and server guidance.
    `docue_list_workspaces` and use a returned supported workspace ID. If several
    workspaces match and the intended one is unclear, ask the user to choose.
    Report unavailable workspace reasons as returned by Docue.
-2. If the user supplied a Docue document link, extract `document_id` from
-   `/2/documents/d/{document_id}`; ignore query parameters and fragments. The
-   `/2` prefix is not a workspace ID. A Builder link contains `contract_id`,
-   which must be resolved with `docue_list_documents` filtered by `contract_id`.
+2. If the user supplied a Docue document link, take `document_id` from the
+   path segment that follows the `documents` and `d` segments; ignore query
+   parameters and fragments. The leading `2` segment is not a workspace ID. A
+   Builder link has `contract_id` in the segment after `builder`, which
+   must be resolved with `docue_list_documents` filtered by `contract_id`.
    Do not treat signing or guest link tokens as document IDs.
 3. Otherwise call `docue_search_documents` with a focused query derived from
    the user's title, counterparty, or topic. Use `docue_list_documents` when
@@ -62,6 +63,6 @@ This skill uses document lookup and reading. Do not modify, finalize, delete,
 email, or send signing invitations as part of finding or summarizing documents.
 Use app links in answers; do not expose temporary download URLs, signing links,
 or PINs. If Docue is disconnected, direct the user to this plugin's Connectors
-tab in Claude chat or Cowork, or `/mcp` in Claude Code, to sign in. Never ask
+tab in Claude chat or Cowork, or to Claude Code's MCP server settings, to sign in. Never ask
 for passwords or OAuth tokens in the conversation. Report permission failures
 as returned; reconnecting does not grant additional workspace permissions.
