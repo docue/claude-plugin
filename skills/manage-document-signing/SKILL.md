@@ -10,7 +10,7 @@ server tool names; call the matching tools exposed by Claude. Discover only
 the tools needed for the current step when tool search is available.
 
 If Docue is disconnected, direct the user to this plugin's Connectors tab in
-Claude chat or Cowork, or `/mcp` in Claude Code, to sign in. Never ask for
+Claude chat or Cowork, or to Claude Code's MCP server settings, to sign in. Never ask for
 passwords or OAuth tokens in the conversation.
 
 Act on a clear request for the selected document. Respect the user's existing
@@ -34,9 +34,10 @@ filtered by `contract_id`; never substitute them. Draft `reference_id` values
 are distinct from finalized `signee_id` values returned by
 `docue_signing_get_status`.
 
-Recognize `/2/documents/d/{document_id}` and `/2/builder/{contract_id}` in
-Docue app links, including the Builder `/finalize` suffix. Decode the ID segment
-and ignore query parameters, fragments, and a trailing slash. `/2` is not a
+In Docue app links, the path segment after the `documents` and `d` segments is
+a `document_id`, and the segment after `builder` is a `contract_id`, including
+when a `finalize` segment follows it. Decode the ID segment and ignore query
+parameters, fragments, and a trailing slash. The leading `2` segment is not a
 workspace ID. Do not treat signing or guest-link tokens as document IDs.
 
 ## Finalize a Builder draft

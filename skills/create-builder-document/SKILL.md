@@ -10,7 +10,7 @@ are server tool names; call the matching tools exposed by Claude. Discover
 only the tools needed for the current step when tool search is available.
 
 If Docue is disconnected, direct the user to this plugin's Connectors tab in
-Claude chat or Cowork, or `/mcp` in Claude Code, to sign in. Never ask for
+Claude chat or Cowork, or to Claude Code's MCP server settings, to sign in. Never ask for
 passwords or OAuth tokens in the conversation.
 
 ## Resolve the workspace and draft
@@ -37,9 +37,10 @@ For an existing draft:
 - For a title, prefer `docue_list_documents` with `stages: ["created"]` and a
   suitable `title` or `query`; use `docue_search_documents` for broader lookup.
   Ask the user to choose if several plausible documents remain.
-- Recognize `/2/documents/d/{document_id}` and `/2/builder/{contract_id}` in
-  Docue app links. Decode the ID segment and ignore query parameters,
-  fragments, and a trailing slash. `/2` is not a workspace ID. Signing and
+- In Docue app links, the path segment after the `documents` and `d` segments
+  is a `document_id`, and the segment after `builder` is a `contract_id`.
+  Decode the ID segment and ignore query parameters, fragments, and a
+  trailing slash. The leading `2` segment is not a workspace ID. Signing and
   guest links need separate resolution; their tokens are not document IDs.
 - Before editing, verify a `contract_id` exists and the stage is `created`.
   Other stages and Builder 1 documents cannot be edited with these tools.

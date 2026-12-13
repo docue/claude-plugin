@@ -39,13 +39,13 @@ structure exists in the actual schema.
 
 ## Illustrative operations
 
-These assume that `basic.title` exists, `employee.email` is an absent optional
+These assume that `basic.title` exists, `employee.title` is an absent optional
 string field whose parent exists, and `items` is a repeatable fieldset:
 
 ```json
 [
   { "op": "replace", "path": "/value/basic/title", "value": "Updated title" },
-  { "op": "add", "path": "/value/employee/email", "value": "person@example.com" },
+  { "op": "add", "path": "/value/employee/title", "value": "Project manager" },
   { "op": "remove", "path": "/value/items/2" }
 ]
 ```
