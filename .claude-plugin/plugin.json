@@ -1,7 +1,7 @@
 {
   "name": "docue",
   "displayName": "Docue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find and summarize Docue documents, create and edit drafts, and manage document signing through your connected Docue account.",
   "author": {
     "name": "Docue",
