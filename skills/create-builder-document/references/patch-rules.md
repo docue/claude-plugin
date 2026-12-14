@@ -39,8 +39,8 @@ structure exists in the actual schema.
 
 ## Illustrative operations
 
-These assume that `basic.title` exists, `employee.title` is an absent optional
-string field whose parent exists, and `items` is a repeatable fieldset:
+These examples assume `basic` has a `title`, `employee` exists but lacks its
+optional `title` string, and `items` is a repeatable fieldset:
 
 ```json
 [

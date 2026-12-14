@@ -57,9 +57,9 @@ For a new draft:
    name. Resolve a requested folder with `docue_search_document_folders` or
    `docue_list_document_folders`. When no location is specified, use the
    workspace root by omitting `folder_id` and state that choice.
-3. Call `docue_builder_create_draft_from_template` once. Keep `document.id`
-   and `document.contract_id` exactly as returned. Surface its `app_url` as
-   soon as creation succeeds so the user can open the draft during editing.
+3. Call `docue_builder_create_draft_from_template` once. Keep `id` and
+   `contract_id` exactly as returned in the `document` object. Share the
+   `app_url` immediately so the user can open the draft during editing.
 
 ## Plan one focused editing pass
 
